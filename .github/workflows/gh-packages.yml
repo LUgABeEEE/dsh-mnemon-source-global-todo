@@ -37,8 +37,13 @@ jobs:
           npm pkg set "repository.url=https://github.com/${GITHUB_REPOSITORY}"
           npm pkg delete publishConfig.registry || true
           echo "registry: $(npm config get registry)"
-          if npm view "$scoped@$version" version >/dev/null 2>&1; then
+          # 存在性检查必须显式点名 GitHub Packages 的 registry：runner 上 setup-node 的 registry-url
+          # 并不会把默认 registry 换掉（`npm config get registry` 仍是 registry.npmjs.org），不带
+          # --registry 的 view 会去 npmjs.org 找一个并不存在的 scoped 包、必然查不到，于是重跑时
+          # 跳过分支失效，直接撞 E409「Cannot publish over existing version」。
+          gpr=https://npm.pkg.github.com
+          if npm view "$scoped@$version" version --registry "$gpr" >/dev/null 2>&1; then
             echo "::notice::${scoped}@${version} 已在 GitHub Packages 上，跳过"
             exit 0
           fi
-          npm publish --registry https://npm.pkg.github.com
+          npm publish --registry "$gpr"
