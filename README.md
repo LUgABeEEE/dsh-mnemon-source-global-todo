@@ -1,5 +1,7 @@
 # dsh-mnemon-source-global-todo
 
+[![declauded](https://raw.githubusercontent.com/delip/declauded/main/declauded.svg)](https://github.com/delip/declauded)
+
 **把 [`dsh-global-todo`](https://github.com/LUgABeEEE/dsh-global-todo) 里未完成 / 逾期的条目，接进 [`dsh-mnemon`](https://github.com/omdsh-dev/dsh-mnemon) 的上下文——只读。**
 
 装上它以后，每一轮对话的记忆视图里会多一段「全局待办」，模型不必先调工具就知道你手上还有什么没做完；
