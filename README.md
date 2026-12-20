@@ -82,4 +82,4 @@ npm test           # 9 项：路径、缺失/损坏、排序、投影边界、re
 
 ## License
 
-MIT © 2026 LUgABeEEE
+MIT + NO CLAUDE License (MITNC-1.0) © 2026 LUgABeEEE
